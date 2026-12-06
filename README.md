@@ -118,6 +118,8 @@ Cache-Control:       no-store
 
 **SRT**：`srt.py::normalize_cues` 一处实现归一化——丢掉空字幕；以切片第一条有效字幕为锚点，使其落在 `00:00:00,000`（切片入点前的前导静音被裁掉，字幕与画面相对关系不变）；重叠后推、零时长补足 600ms，保证每条 `end > start` 且严格单调递增；切片没有字幕时用切片标题生成一条覆盖整段的字幕，保证「每条切片都有文件」。zip 里另有 `manifest.json` 记录每条切片的文件名、标题、条数与起止毫秒。
 
+口径说明：切片起点取「第一条有效字幕的时间」。正常剪辑里切片入点就是首条字幕，两者重合；样例第 2 条切片起点 750000ms 与首条字幕 750000ms 完全一致，因此「相对切片起点」与「相对首条字幕」结果相同，导出首条仍为 `00:00:00,000`。若上游切片把静音留在入点前，导出会裁掉该静音（`test_leading_silence_inside_clip_is_trimmed_to_zero` 覆盖），以免首条时间码非零导致播放器对齐失败。
+
 **docx 样式**（`STYLE_SPEC`，模板与测试共用同一张表）：
 
 | 样式 | 字号 | 字体 | 其他 |
@@ -140,12 +142,14 @@ Cache-Control:       no-store
 
 `ip_projects`（项目，`short_id` 进文件名）、`ip_outputs`（产出：`kind` + `position` + `review_status` + `guest_confirmed` + `content` JSON/JSONB）、`ip_export_audits`。三张表都带 `id(UUID)`、`org_id`、`site_id`、`created_at`、`created_by`、`updated_at`、`deleted_at`；软删除在查询里统一过滤。`content` 在 PostgreSQL 落 `JSONB`、SQLite 落 `JSON`，迁移见 `migrations/versions/0001_ip_export.py`。
 
-产出 `content` 形态：
+产出 `content` 形态（schema 版本 v1，随迁移 `0001_ip_export` 落地）：
 
 ```json
 {"kind": "clip", "content": {"title": "...", "start_ms": 750000, "end_ms": 925000,
   "cues": [{"start_ms": 750000, "end_ms": 753200, "text": "..."}]}}
 ```
+
+字段缺失或类型不符时导出整体返回 422 `invalid_output_content`，不做「跳过坏产出继续导」的降级——发布稿少一节比发出去再撤回便宜。JSONB 结构升级时需要同步 `sections.py` 的解析与迁移版本号，两者都有测试覆盖（`tests/test_migration.py`）。
 
 ## 7. 对接点
 

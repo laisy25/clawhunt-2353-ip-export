@@ -2,7 +2,8 @@
 
 对象：samples/ip-7f3c9a21-20261206.docx
 方式：PowerShell `New-Object -ComObject Word.Application` → `Documents.Open(path, false, true)`
-结果：打开成功，无「文件已损坏/需要修复」提示，可直接取到段落与表格。
+Word 版本：16.0，Build 16.0.20625（Microsoft 365 桌面版）
+结果：打开成功，无「文件已损坏/需要修复」提示，可直接取到段落、表格与段落样式。
 
 ## 统计
 
@@ -32,9 +33,18 @@
 | IPBullet | 3. 渠道谈判先谈退换货和账期，再谈扣点；账期谈不下来时宁可不进这个渠道。 |
 | IPBullet | 4. 团队搭建的坑集中在「本地负责人」这个角色：先找懂合规的人，再找懂增长的人。 |
 
+## 文件指纹（可独立复核）
+
+| 文件 | sha256 |
+| --- | --- |
+| templates/ip_export_template.docx | 1daaa030818b5b3af26d4b7f951ded2d014d08df92a29e1f435f15c1556cb0e7 |
+| samples/ip-7f3c9a21-20261206.docx | c296dbfa4bd87a7e0778dc2af4880dcccb37bbf3147c4162320f6e0a05df483c |
+
 ## 说明
 
 - Word 会把自定义段落样式按其 `styles.xml` 里的名字显示，上表样式名与 `STYLE_SPEC` 一一对应，
   说明样式不是「看起来像」，而是真的写进了 OOXML 并被 Word 采用；
 - `evidence/export-samples.txt` 另有 OOXML 部件完整性、python-docx 重开、9 个样式字号/字体比对，
-  两者互相独立：一个证明 Word 能打开，一个证明文件结构合规。
+  两者互相独立：一个证明 Word 能打开，一个证明文件结构合规；
+- 本机没有可编程截图工具，故不复现截图，改为记录 Word 版本号、统计值、样式名与文件 sha256，
+  评审可按 sha256 取同一文件复核。
