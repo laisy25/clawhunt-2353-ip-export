@@ -65,7 +65,7 @@ def main() -> int:
         [
             sys.executable,
             "tools/validate_srt.py",
-            "samples/ip-7f3c9a21-20261206.srt.zip",
+            "samples/ip-7f3c9a21-20261206.zip",
             "samples/srt",
         ]
     )

@@ -61,6 +61,9 @@ def build_client() -> TestClient:
 
 def main() -> int:
     SAMPLES_DIR.mkdir(exist_ok=True)
+    for stale in SAMPLES_DIR.glob("ip-*"):
+        if stale.is_file():
+            stale.unlink()  # 旧日期的样例不留在交付目录里
     srt_dir = SAMPLES_DIR / "srt"
     if srt_dir.exists():
         for stale in srt_dir.glob("*.srt"):

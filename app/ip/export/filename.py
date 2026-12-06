@@ -3,14 +3,15 @@
 命名规则（客户约定）：ip-{项目短 ID}-{yyyyMMdd}.{ext}
   * 项目短 ID 是 8 位小写十六进制，来自 ip_projects.short_id；
   * 日期取导出时刻在 IP_EXPORT_TZ（默认 Asia/Shanghai）下的日历日；
-  * ext：md→md、docx→docx、srt→srt.zip（srt 是每条切片一个 .srt 再打包，实际扩展名 zip）。
+  * ext 只允许单个后缀：md→md、docx→docx、srt→zip（srt 是每条切片一个文件再打包，
+    产物本身就是 zip，所以 ext 取实际扩展名 zip，不拼成 .srt.zip）。
 """
 
 from __future__ import annotations
 
 from datetime import datetime
 
-FORMAT_EXT: dict[str, str] = {"md": "md", "docx": "docx", "srt": "srt.zip"}
+FORMAT_EXT: dict[str, str] = {"md": "md", "docx": "docx", "srt": "zip"}
 
 MEDIA_TYPES: dict[str, str] = {
     "md": "text/markdown; charset=utf-8",

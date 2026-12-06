@@ -25,7 +25,7 @@ def test_sample_files_pass_verification_script():
     assert verify_samples.check_manifest() == 0
     assert verify_samples.check_markdown(SAMPLES / "ip-7f3c9a21-20261206.md") == 0
     assert verify_samples.check_docx(SAMPLES / "ip-7f3c9a21-20261206.docx") == 0
-    assert verify_samples.check_srt_zip(SAMPLES / "ip-7f3c9a21-20261206.srt.zip") == 0
+    assert verify_samples.check_srt_zip(SAMPLES / "ip-7f3c9a21-20261206.zip") == 0
 
 
 def test_sample_docx_opens_and_has_six_sections():
@@ -40,7 +40,7 @@ def test_sample_docx_opens_and_has_six_sections():
 def test_sample_srt_zip_contains_one_file_per_clip():
     import zipfile
 
-    with zipfile.ZipFile(SAMPLES / "ip-7f3c9a21-20261206.srt.zip") as archive:
+    with zipfile.ZipFile(SAMPLES / "ip-7f3c9a21-20261206.zip") as archive:
         names = [name for name in archive.namelist() if name.endswith(".srt")]
         manifest = json.loads(archive.read("manifest.json").decode("utf-8"))
     assert len(names) == 3

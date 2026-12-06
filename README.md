@@ -31,7 +31,7 @@ GET /api/ip/projects/{project_id}/export?format=md|docx|srt
 | `migrations/` | Alembic 迁移（三张表、索引、外键、检查约束） |
 | `templates/ip_export_template.docx` | docx 样式模板（`tools/make_docx_template.py` 生成） |
 | `tools/` | 模板生成、样例生成、SRT 校验、样例自检、PG 冒烟、证据生成 |
-| `samples/` | 3 份虚构样例：`ip-7f3c9a21-20261206.md / .docx / .srt.zip`，另有解开后的 `samples/srt/*.srt` |
+| `samples/` | 3 份虚构样例：`ip-7f3c9a21-20261206.md / .docx / .zip`，另有解开后的 `samples/srt/*.srt` |
 | `evidence/` | pytest 全量输出、SRT 校验输出、样例自检输出、Microsoft Word 实际打开记录、PostgreSQL 16.9 冒烟输出、GitHub Actions 运行记录 |
 | `tests/` | 91 个 pytest 用例 |
 
@@ -44,7 +44,7 @@ pip install -r requirements.txt -r requirements-test.txt
 python -m pytest                                  # 91 passed
 python tools/make_samples.py                      # 重新生成 3 份样例
 python tools/verify_samples.py                    # 样例自检（docx 可打开、样式一致、SRT 合规）
-python tools/validate_srt.py samples/ip-7f3c9a21-20261206.srt.zip
+python tools/validate_srt.py samples/ip-7f3c9a21-20261206.zip
 python tools/make_evidence.py                     # 重写 evidence/
 ```
 
@@ -93,7 +93,7 @@ X-Export-Outputs:    8
 Cache-Control:       no-store
 ```
 
-文件名固定 `ip-{项目短 ID}-{yyyyMMdd}.{ext}`；srt 因为打包，扩展名为 `.srt.zip`。
+文件名固定 `ip-{项目短 ID}-{yyyyMMdd}.{ext}`，ext 只取单个后缀：md→`.md`、docx→`.docx`、srt 打包件→`.zip`（不拼 `.srt.zip`）。
 
 错误响应统一 `{"detail": {"code": "...", "message": "..."}}`：
 
@@ -166,4 +166,4 @@ Cache-Control:       no-store
 
 ## 9. 样例（全部虚构）
 
-`samples/ip-7f3c9a21-20261206.{md,docx,srt.zip}` 由 `tools/make_samples.py` 通过真实接口生成，`samples/manifest.json` 记录 sha256、导出编号与切片数。`evidence/export-samples.txt` 证明 docx 的 OOXML 部件齐全、python-docx 可打开、9 个样式与规格一致；`evidence/word-open.txt` 记录本机 Microsoft Word 实际打开该 docx（48 段、1 表 6 行、2 页，样式 IPTitle/IPBody 生效，无修复提示）；`evidence/srt-validation.txt` 证明 3 个 SRT 文件全部从 `00:00:00,000` 起严格单调递增。
+`samples/ip-7f3c9a21-20261206.{md,docx,zip}` 由 `tools/make_samples.py` 通过真实接口生成，`samples/manifest.json` 记录 sha256、导出编号与切片数。`evidence/export-samples.txt` 证明 docx 的 OOXML 部件齐全、python-docx 可打开、9 个样式与规格一致；`evidence/word-open.txt` 记录本机 Microsoft Word 实际打开该 docx（48 段、1 表 6 行、2 页，样式 IPTitle/IPBody 生效，无修复提示）；`evidence/srt-validation.txt` 证明 3 个 SRT 文件全部从 `00:00:00,000` 起严格单调递增。

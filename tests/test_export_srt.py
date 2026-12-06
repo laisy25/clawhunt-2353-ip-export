@@ -28,7 +28,7 @@ def _entries(response):
 def test_srt_export_is_zip_with_one_file_per_clip(client, headers, seed, export_url):
     response = _export(client, seed, headers, export_url)
     assert response.headers["content-type"] == "application/zip"
-    assert response.headers["X-Export-Filename"].endswith(".srt.zip")
+    assert response.headers["X-Export-Filename"].endswith(".zip")
     files, names, manifest = _entries(response)
     assert len(files) == 2
     assert "manifest.json" in names

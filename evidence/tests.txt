@@ -1,5 +1,5 @@
 # pytest 全量
-# 生成时间: 2026-12-06T09:06:29+08:00
+# 生成时间: 2026-12-06T09:18:20+08:00
 # 解释器: 3.12.14 (Windows-11-10.0.26300-SP0)
 # 命令: python -m pytest
 # 仓库: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2353
@@ -30,4 +30,4 @@ tests\test_srt_validation_tool.py ..........                             [100%]
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================== 91 passed, 1 warning in 2.34s ========================
+======================== 91 passed, 1 warning in 2.40s ========================

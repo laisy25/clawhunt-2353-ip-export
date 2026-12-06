@@ -9,7 +9,7 @@ from pathlib import Path
 from validate_srt import check_srt, main
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-SAMPLE_ZIP = REPO_ROOT / "samples" / "ip-7f3c9a21-20261206.srt.zip"
+SAMPLE_ZIP = REPO_ROOT / "samples" / "ip-7f3c9a21-20261206.zip"
 
 
 def _srt(*blocks: tuple[str, str, str]) -> bytes:

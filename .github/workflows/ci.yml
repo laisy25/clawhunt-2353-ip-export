@@ -20,6 +20,6 @@ jobs:
       - name: Run pytest
         run: python -m pytest
       - name: Validate delivered SRT samples
-        run: python tools/validate_srt.py samples/ip-7f3c9a21-20261206.srt.zip
+        run: python tools/validate_srt.py samples/ip-7f3c9a21-20261206.zip
       - name: Verify delivered md/docx/srt samples
         run: python tools/verify_samples.py

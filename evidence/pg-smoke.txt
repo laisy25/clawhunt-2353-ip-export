@@ -1,5 +1,5 @@
 # PostgreSQL 16 冒烟
-# 生成时间: 2026-12-06T09:06:32+08:00
+# 生成时间: 2026-12-06T09:18:23+08:00
 # 解释器: 3.12.14 (Windows-11-10.0.26300-SP0)
 # 命令: python tools/pg_smoke.py
 # 仓库: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2353
@@ -10,8 +10,8 @@ PASS content 列落 JSONB — jsonb
 PASS id 列用 UUID — uuid
 PASS 审计时间列带时区 — timestamp with time zone
 PASS md 导出 200 — 2381 字节 ip-7f3c9a21-20261206.md
-PASS docx 导出 200 — 39036 字节 ip-7f3c9a21-20261206.docx
-PASS srt 导出 200 — 1549 字节 ip-7f3c9a21-20261206.srt.zip
+PASS docx 导出 200 — 39035 字节 ip-7f3c9a21-20261206.docx
+PASS srt 导出 200 — 1548 字节 ip-7f3c9a21-20261206.zip
 PASS SRT 三条切片各自成文件且首条 00:00:00,000 — 01-clip-01.srt, 02-clip-02.srt, 03-clip-03.srt
 PASS JSONB 中文内容往返一致 — 为什么先做越南
 PASS 未审批产出返回 409 — outputs_not_approved

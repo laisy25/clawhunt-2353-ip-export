@@ -20,7 +20,7 @@ def test_extension_mapping_for_three_formats():
     moment = datetime(2026, 1, 2, 3, 4, tzinfo=ZoneInfo("Asia/Shanghai"))
     assert build_filename("7f3c9a21", "md", moment) == "ip-7f3c9a21-20260102.md"
     assert build_filename("7f3c9a21", "docx", moment) == "ip-7f3c9a21-20260102.docx"
-    assert build_filename("7f3c9a21", "srt", moment) == "ip-7f3c9a21-20260102.srt.zip"
+    assert build_filename("7f3c9a21", "srt", moment) == "ip-7f3c9a21-20260102.zip"
     assert set(FORMAT_EXT) == {"md", "docx", "srt"}
 
 
@@ -53,7 +53,7 @@ def test_each_format_uses_matching_extension(seed, session_factory, settings):
     session = session_factory()
     moment = datetime(2026, 6, 7, 8, 9, tzinfo=ZoneInfo("Asia/Shanghai"))
     try:
-        for export_format, extension in (("md", ".md"), ("docx", ".docx"), ("srt", ".srt.zip")):
+        for export_format, extension in (("md", ".md"), ("docx", ".docx"), ("srt", ".zip")):
             result = export_project(
                 session,
                 project_id=seed.project_id,
