@@ -32,7 +32,7 @@ GET /api/ip/projects/{project_id}/export?format=md|docx|srt
 | `templates/ip_export_template.docx` | docx 样式模板（`tools/make_docx_template.py` 生成） |
 | `tools/` | 模板生成、样例生成、SRT 校验、样例自检、PG 冒烟、证据生成 |
 | `samples/` | 3 份虚构样例：`ip-7f3c9a21-20261206.md / .docx / .srt.zip`，另有解开后的 `samples/srt/*.srt` |
-| `evidence/` | pytest 全量输出、SRT 校验输出、样例自检输出、PostgreSQL 16.9 冒烟输出 |
+| `evidence/` | pytest 全量输出、SRT 校验输出、样例自检输出、Microsoft Word 实际打开记录、PostgreSQL 16.9 冒烟输出、GitHub Actions 运行记录 |
 | `tests/` | 91 个 pytest 用例 |
 
 ## 2. 运行与测试
@@ -166,4 +166,4 @@ Cache-Control:       no-store
 
 ## 9. 样例（全部虚构）
 
-`samples/ip-7f3c9a21-20261206.{md,docx,srt.zip}` 由 `tools/make_samples.py` 通过真实接口生成，`samples/manifest.json` 记录 sha256、导出编号与切片数。`evidence/export-samples.txt` 证明 docx 的 OOXML 部件齐全、python-docx 可打开、9 个样式与规格一致；`evidence/srt-validation.txt` 证明 3 个 SRT 文件全部从 `00:00:00,000` 起严格单调递增。
+`samples/ip-7f3c9a21-20261206.{md,docx,srt.zip}` 由 `tools/make_samples.py` 通过真实接口生成，`samples/manifest.json` 记录 sha256、导出编号与切片数。`evidence/export-samples.txt` 证明 docx 的 OOXML 部件齐全、python-docx 可打开、9 个样式与规格一致；`evidence/word-open.txt` 记录本机 Microsoft Word 实际打开该 docx（48 段、1 表 6 行、2 页，样式 IPTitle/IPBody 生效，无修复提示）；`evidence/srt-validation.txt` 证明 3 个 SRT 文件全部从 `00:00:00,000` 起严格单调递增。
