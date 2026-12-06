@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+ip_export_dev.db
+*.db
+.venv/
+.env

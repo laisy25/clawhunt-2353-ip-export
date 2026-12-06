@@ -1,0 +1,15 @@
+# SRT 时间码校验
+# 生成时间: 2026-12-06T09:06:30+08:00
+# 解释器: 3.12.14 (Windows-11-10.0.26300-SP0)
+# 命令: python tools/validate_srt.py ...
+# 仓库: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2353
+
+PASS ip-7f3c9a21-20261206.srt.zip:01-clip-01.srt 条数=3 首条=00:00:00,000 末条=9800ms
+PASS ip-7f3c9a21-20261206.srt.zip:02-clip-02.srt 条数=3 首条=00:00:00,000 末条=14100ms
+PASS ip-7f3c9a21-20261206.srt.zip:03-clip-03.srt 条数=3 首条=00:00:00,000 末条=20800ms
+PASS 01-clip-01.srt:01-clip-01.srt 条数=3 首条=00:00:00,000 末条=9800ms
+PASS 02-clip-02.srt:02-clip-02.srt 条数=3 首条=00:00:00,000 末条=14100ms
+PASS 03-clip-03.srt:03-clip-03.srt 条数=3 首条=00:00:00,000 末条=20800ms
+
+合计 6 个 SRT 文件、18 条字幕；失败 0 个
+✅ SRT 校验通过：全部从 00:00:00,000 开始且严格单调递增

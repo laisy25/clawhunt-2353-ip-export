@@ -1,0 +1,25 @@
+# PostgreSQL 16 冒烟
+# 生成时间: 2026-12-06T09:06:32+08:00
+# 解释器: 3.12.14 (Windows-11-10.0.26300-SP0)
+# 命令: python tools/pg_smoke.py
+# 仓库: C:\Users\36315\Documents\deepseek-harness\default-workspace\deliveries\clawhunt-2353
+
+PASS 连接 PostgreSQL — server_version=16.9
+PASS 三张表建在 PostgreSQL — ip_export_audits、ip_outputs、ip_projects
+PASS content 列落 JSONB — jsonb
+PASS id 列用 UUID — uuid
+PASS 审计时间列带时区 — timestamp with time zone
+PASS md 导出 200 — 2381 字节 ip-7f3c9a21-20261206.md
+PASS docx 导出 200 — 39036 字节 ip-7f3c9a21-20261206.docx
+PASS srt 导出 200 — 1549 字节 ip-7f3c9a21-20261206.srt.zip
+PASS SRT 三条切片各自成文件且首条 00:00:00,000 — 01-clip-01.srt, 02-clip-02.srt, 03-clip-03.srt
+PASS JSONB 中文内容往返一致 — 为什么先做越南
+PASS 未审批产出返回 409 — outputs_not_approved
+PASS 残留占位符返回 422 — placeholder_residue
+PASS 审计逐次落库 — success,success,success,blocked_unapproved,blocked_placeholder
+PASS 审计记录操作人
+PASS 审计记录文件大小 — 2381
+
+✅ PostgreSQL 冒烟全部通过
+C:\Users\36315\.dsh\dsh-runtimes\dsh-next-primary-runtime\dependencies\python\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa

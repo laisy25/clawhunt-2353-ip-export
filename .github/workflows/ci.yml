@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-test.txt
+      - name: Run pytest
+        run: python -m pytest
+      - name: Validate delivered SRT samples
+        run: python tools/validate_srt.py samples/ip-7f3c9a21-20261206.srt.zip
+      - name: Verify delivered md/docx/srt samples
+        run: python tools/verify_samples.py

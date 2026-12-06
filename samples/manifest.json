@@ -1,0 +1,36 @@
+{
+  "project_short_id": "7f3c9a21",
+  "note": "全部为虚构样例数据，不含真实个人信息与企业信息",
+  "files": [
+    {
+      "format": "md",
+      "file": "ip-7f3c9a21-20261206.md",
+      "bytes": 2381,
+      "sha256": "7b2926b70f9e5d971a6d517d2a1d41eb28f803d975619be153b47cad44343e5e",
+      "audit_id": "02b72776-9254-4058-a434-430a49be26e7",
+      "outputs": 9
+    },
+    {
+      "format": "docx",
+      "file": "ip-7f3c9a21-20261206.docx",
+      "bytes": 39030,
+      "sha256": "aaf50737e5b84e6e8631289cc009bba0d18c8d74d8c9e2ab2b14cf17ad7efd3d",
+      "audit_id": "2e00a5e5-cd0a-431e-8f0f-30fc753225d4",
+      "outputs": 9
+    },
+    {
+      "format": "srt",
+      "file": "ip-7f3c9a21-20261206.srt.zip",
+      "bytes": 1548,
+      "sha256": "4a358c6641fbf2c0a4b497a54fd01d88fc1cd167af72331dfa3560cd9df0fe36",
+      "audit_id": "1c6e22fd-e6f6-4011-a9ad-62ab5b30641d",
+      "outputs": 9,
+      "srt_files": [
+        "01-clip-01.srt",
+        "02-clip-02.srt",
+        "03-clip-03.srt"
+      ],
+      "clips": 3
+    }
+  ]
+}
