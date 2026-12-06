@@ -1,0 +1,24 @@
+# GitHub Actions 运行记录（真实 CI，非本地模拟）
+
+仓库（公开）：https://github.com/laisy25/clawhunt-2353-ip-export
+提交：f9d6e80d299da341c18af5ca2c02ab89c0bb67b7（main）
+运行：https://github.com/laisy25/clawhunt-2353-ip-export/actions/runs/47591508418
+结论：success（23 秒，单 job `test`，2026-12-06T01:08:29Z 开始）
+
+## 步骤与结果
+
+| 步骤 | 结论 |
+| --- | --- |
+| actions/checkout@v4 | success |
+| actions/setup-python@v5（Python 3.12） | success |
+| pip install -r requirements.txt -r requirements-test.txt | success |
+| python -m pytest | success（91 passed） |
+| python tools/validate_srt.py samples/ip-7f3c9a21-20261206.srt.zip | success（3 个 SRT 文件，全部从 00:00:00,000 起） |
+| python tools/verify_samples.py | success（md/docx/srt 三份样例自检通过） |
+
+## 说明
+
+- CI 在 ubuntu-latest 上从零安装依赖并跑全量测试，说明仓库不含本机路径依赖；
+- 同一提交在本地 Windows + Python 3.12.14 上同样 `python -m pytest` → 91 passed；
+- CI 不连接数据库/云账号：SQLite 内存库由测试夹具自建，PostgreSQL 16.9 冒烟在本地真实实例上单独跑过
+  （见 evidence/pg-smoke.txt），CI 不覆盖 PG 属于有意为之，避免在 CI 里内置数据库凭据。

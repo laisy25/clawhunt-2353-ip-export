@@ -1,5 +1,8 @@
 # IP 发布稿导出（S5-IP-029）：Markdown / Word / SRT 字幕
 
+仓库：https://github.com/laisy25/clawhunt-2353-ip-export
+CI（GitHub Actions，commit f9d6e80，success 23s）：https://github.com/laisy25/clawhunt-2353-ip-export/actions/runs/47591508418
+
 会员空间平台「个人 IP 内容助手」的发布稿导出工单。一个接口、三种格式：
 
 ```
